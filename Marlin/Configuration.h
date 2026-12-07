@@ -580,7 +580,7 @@ just need to use: "git push origin" to send to my github repo. I did try "git pu
  *   998 : Dummy Table that ALWAYS reads 25°C or the temperature defined below.
  *   999 : Dummy Table that ALWAYS reads 100°C or the temperature defined below.
  */
-#define TEMP_SENSOR_0  1 // 2020-12-24 DJF was 1
+#define TEMP_SENSOR_0  5 // 2020-12-24 DJF was 1 // 20261207 Revo E3D v6 uses 140N
 #define TEMP_SENSOR_1  1 // 2020-12-24 DJF was 0
 #define TEMP_SENSOR_2 0
 #define TEMP_SENSOR_3 0
@@ -1247,14 +1247,19 @@ just need to use: "git push origin" to send to my github repo. I did try "git pu
 // 2020-04-04 DJF - Set back to 16 until drivers are working properly
 // 2020-05-26 DJF - Extruder is only delivering 90% at 96 steps so increase to 107
 // 2024-07-20 DJF - BEAR extruder is only delivering 75% at 107 so increase to 143
+// 2025-01-04 DJF - Switched to 16 tooth pulley on x axis, 1.8 degrees, 2mm belt pitch and 16T pulley
 // See: https://blog.prusaprinters.org/calculator/
 //
 //#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 4000, 500 }
-//#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 96 } // 16 steps/mm0
+//#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 96 } // 16 steps/mm
 //#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 107 } // 16 steps/mm
-#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 143 } // 16 steps/mm
+
+//#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 143 } // 16 steps/mm  - was this one for 20t x pulley (80)
+
 //#define DEFAULT_AXIS_STEPS_PER_UNIT   { 160, 160, 800, 192 } // 32 teps/mm
 //#define DEFAULT_AXIS_STEPS_PER_UNIT   { 1280, 1280, 6400, 1536 } // 256 step/mm
+
+#define DEFAULT_AXIS_STEPS_PER_UNIT   { 100, 80, 400, 143 } // 16 steps/mm - X=16T (100), Y=20T (80)
 
 /**
  * Default Max Feed Rate (linear=mm/s, rotational=°/s)
@@ -1586,7 +1591,9 @@ just need to use: "git push origin" to send to my github repo. I did try "git pu
 //#define NOZZLE_TO_PROBE_OFFSET { 17, 51, 0 }
 // 20240716 DJF new offsets for BEAR extruder
 //#define NOZZLE_TO_PROBE_OFFSET { 17, 51, -1.0 }
-#define NOZZLE_TO_PROBE_OFFSET { 23, 5, -0.4 }
+// 20250118 DJF offset is now -1mm from probe bed detection
+//#define NOZZLE_TO_PROBE_OFFSET { 23, 5, -0.4 }
+#define NOZZLE_TO_PROBE_OFFSET { 23, 5, -1.0 }
 
 
 // Most probes should stay away from the edges of the bed, but
@@ -1821,7 +1828,9 @@ just need to use: "git push origin" to send to my github repo. I did try "git pu
 //#define Y_BED_SIZE 200
 //20240716 DJF BEAR head gives more 25mm more X travel
 //#define X_BED_SIZE 184
-#define X_BED_SIZE 209
+//20250104 DJF - Prusa MK3 X carriage gives extra 23mm of travel
+//#define X_BED_SIZE 209
+#define X_BED_SIZE 232
 #define Y_BED_SIZE 214
 
 // Travel limits (linear=mm, rotational=°) after homing, corresponding to endstop positions.
